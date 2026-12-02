@@ -12,7 +12,11 @@ function protegerRuta() {
     const accessToken = sessionStorage.getItem("accessToken");
 
     if (paginasProtegidas.includes(paginaActual) && !accessToken) {
-        window.location.replace("/pages/login.html");
+        const enCarpetaPages = window.location.pathname.includes("/pages/");
+        
+        const rutaLogin = enCarpetaPages ? "./login.html" : "./pages/login.html";
+
+        window.location.replace(rutaLogin);
     }
 }
 

@@ -43,7 +43,7 @@ if (form && msjError && boton) {
             }
 
             sessionStorage.setItem("accessToken", datos.accessToken);
-            window.location.href = "./pages/panel-admin.html";
+            window.location.href = "./panel-admin.html";
 
         } catch (error) {
             msjError.textContent = "Ocurrió un error, inténtelo nuevamente";
