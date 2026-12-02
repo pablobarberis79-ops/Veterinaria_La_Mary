@@ -10,13 +10,40 @@ export function obtenerMascotas() {
 }
 
 export function mostrarMensaje(mensaje, tipo = 'success') {
-   const alerta = document.getElementById('mensajeEstado');
-   alerta.textContent = mensaje;
-   alerta.className = `alert alert-${tipo} mx-5 mt-3`;
+    const toast = document.getElementById("toastNotificacion");
+    const cuerpo = document.getElementById("toastNotificacionMensaje");
+    if (!toast || !cuerpo) {
+        console.error(mensaje);
+        return;
+    }
 
-   setTimeout(() => {
-      alerta.classList.add('d-none');
-   }, 3000);
+    const variantes = ["success", "danger", "warning", "info", "primary", "secondary", "dark"];
+    const variante = variantes.includes(tipo) ? tipo : "primary";
+    toast.classList.remove(...variantes.map(item => `text-bg-${item}`));
+    toast.classList.add(`text-bg-${variante}`);
+    toast.querySelector(".btn-close")?.classList.toggle(
+        "btn-close-white",
+        !["warning", "info"].includes(variante)
+    );
+    cuerpo.textContent = mensaje;
+    window.bootstrap.Toast.getOrCreateInstance(toast, { autohide: true, delay: 3000 }).show();
+}
+
+export function inicializarTooltips(contenedor) {
+    if (!contenedor) return;
+
+    window.bootstrap.Tooltip.getOrCreateInstance(contenedor, {
+        selector: '[data-bs-toggle="tooltip"]',
+        container: "body"
+    });
+}
+
+export function obtenerHorasOcupadas(diaTurno, idTurnoIgnorado = null) {
+    if (!diaTurno) return [];
+
+    return obtenerTurnos()
+        .filter(turno => turno.diaTurno === diaTurno && turno.idTurno !== idTurnoIgnorado)
+        .map(turno => turno.horaTurno);
 }
 
 export function guardarMascotas(mascotas) {

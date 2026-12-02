@@ -279,7 +279,7 @@ function resetForm() {
     titleElement.textContent = "Registrar veterinario";
     formStateElement.textContent = "Nuevo veterinario";
 
-    mostrarErrores = false;
+    mostrarErroresRegistro = false;
     camposTocados.clear();
 
     camposRegistro.forEach((campo) => {

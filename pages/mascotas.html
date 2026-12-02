@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="icon" type="image/png" href="../favicon.png">
     <title>Gestión de mascotas - Veterinaria La Mary</title>
-    <script defer src="../scripts/auth.js"></script>
+    <script defer src="../scripts/login.js"></script>
+    <script defer src="../scripts/rutas-protegidas.js"></script>
+    <script defer src="../scripts/navbar.js"></script>
     <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="../scripts/mascotas.js"></script>
 </head>
@@ -47,7 +49,7 @@
                                 administración</a>
                         </li>
                         <li class="nav-item ms-lg-2 align-self-center">
-                            <a href="#" class="btn btn-sm btn-primary">Ingresar</a>
+                            <a href="../pages/login.html" class="btn btn-sm btn-primary" id="btnInicio">Ingresar</a>
                         </li>
                     </ul>
                 </div>
@@ -291,6 +293,18 @@
             <p class="mb-0">© 2026 Veterinaria La Mary.</p>
         </div>
     </footer>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;" aria-live="polite"
+        aria-atomic="true">
+        <div id="toastNotificacion" class="toast fade align-items-center border-0" role="status" aria-live="polite"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div id="toastNotificacionMensaje" class="toast-body"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Cerrar"></button>
+            </div>
+        </div>
+    </div>
 
 </body>
 
